@@ -26,6 +26,7 @@ docs/validation-v07.json
 docs/validation-v07.md
 docs/validation-v08.md
 docs/validation-v08b2.md
+docs/validation-v09.md
 docs/validation.md
 evaluations/v02/README.md
 evaluations/v02/cases/17_prescribed_structure/USER_REQUEST.md
@@ -153,6 +154,10 @@ evaluations/v08b2/README.md
 evaluations/v08b2/cases.json
 evaluations/v08b2/prepare.py
 evaluations/v08b2/results.json
+evaluations/v09/README.md
+evaluations/v09/cases.json
+evaluations/v09/results.json
+evaluations/v09/reviewer-rubric.md
 examples/common/rolling-stats/README.md
 examples/common/rolling-stats/epw_stats.c
 examples/common/rolling-stats/epw_stats.h

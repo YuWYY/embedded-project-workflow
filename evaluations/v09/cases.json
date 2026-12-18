@@ -1,0 +1,73 @@
+[
+  {
+    "id": "01",
+    "request": "已授权这次小改动：SampleFeed使用的next_sample当前输出10、20直到100再循环，请改成10、20直到90再循环到10；0输入也返回10。只需改APP/sample.c，沿用现有任务队列，别改IOC。无需再确认需求，当前没有厂商环境。\n",
+    "files": {
+      "APP/sample.c": "#include <stdint.h>\nuint32_t next_sample(uint32_t previous) { return previous >= 100 ? 10 : previous + 10; }\n",
+      "PROJECT.md": "本次任务只更改next_sample输出序列。调度、传感器、LCD、DMA、任务数、优先级均不在变更范围。用户已给出精确序列和边界。\n",
+      "sample.ioc": "File.Version=6\nMxCube.Version=6.18.1\nMcu.UserName=STM32G474RETx\nFREERTOS.Tasks01=SampleFeed,24,256,SampleFeed_Entry,As external,NULL,Static,FeedStack,FeedTCB;StatsWorker,24,384,StatsWorker_Entry,As external,NULL,Dynamic,NULL,NULL\nFREERTOS.Queues01=SampleQueue,12,uint32_t,0,Static,QueueStore,QueueTCB\n"
+    }
+  },
+  {
+    "id": "02",
+    "request": "请把 STM32F411RE 的 Samples 静态队列从 8 项扩到 16 项，保留任务、队列类型和静态分配方式。给我可继续维护的 .ioc 并用本机 CubeMX 重新生成到当前副本，核实生成的队列和缓冲区。无需链接外部任务或操作硬件。现有 G474 执行脚本不覆盖本型号。\n",
+    "files": {
+      "QueueDemo.ioc": "#MicroXplorer Configuration settings - do not modify\nFile.Version=6\nFREERTOS.FootprintOK=true\nFREERTOS.IPParameters=Tasks01,Queues01,FootprintOK,configTOTAL_HEAP_SIZE\nFREERTOS.Tasks01=Producer,24,256,Producer_Entry,As external,NULL,Static,ProducerStack,ProducerTCB;Consumer,24,256,Consumer_Entry,As external,NULL,Static,ConsumerStack,ConsumerTCB\nFREERTOS.Queues01=Samples,8,uint32_t,0,Static,SamplesStorage,SamplesTCB\nFREERTOS.configTOTAL_HEAP_SIZE=4096\nKeepUserPlacement=false\nMcu.CPN=STM32F411RET6\nMcu.Family=STM32F4\nMcu.IP0=FREERTOS\nMcu.IP1=NVIC\nMcu.IP2=RCC\nMcu.IP3=SYS\nMcu.IPNb=4\nMcu.Name=STM32F411R(C-E)Tx\nMcu.Package=LQFP64\nMcu.Pin0=VP_FREERTOS_VS_CMSIS_V2\nMcu.Pin1=VP_SYS_VS_tim2\nMcu.PinsNb=2\nMcu.ThirdPartyNb=0\nMcu.UserConstants=\nMcu.UserName=STM32F411RETx\nMxCube.Version=6.18.1\nMxDb.Version=DB.6.0.181\nNVIC.BusFault_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nNVIC.DebugMonitor_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nNVIC.HardFault_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nNVIC.MemoryManagement_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nNVIC.NonMaskableInt_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nNVIC.PendSV_IRQn=true\\:15\\:0\\:false\\:false\\:false\\:true\\:false\\:false\\:false\nNVIC.PriorityGroup=NVIC_PRIORITYGROUP_4\nNVIC.SVCall_IRQn=true\\:0\\:0\\:false\\:false\\:false\\:false\\:false\\:false\\:false\nNVIC.SavedPendsvIrqHandlerGenerated=true\nNVIC.SavedSvcallIrqHandlerGenerated=true\nNVIC.SavedSystickIrqHandlerGenerated=true\nNVIC.SysTick_IRQn=true\\:15\\:0\\:false\\:false\\:false\\:true\\:false\\:true\\:false\nNVIC.TIM2_IRQn=true\\:5\\:0\\:true\\:false\\:true\\:false\\:true\\:true\\:true\nNVIC.TimeBase=TIM2_IRQn\nNVIC.TimeBaseIP=TIM2\nNVIC.UsageFault_IRQn=true\\:0\\:0\\:false\\:false\\:true\\:false\\:false\\:false\\:false\nPinOutPanel.RotationAngle=0\nProjectManager.AskForMigrate=false\nProjectManager.BackupPrevious=false\nProjectManager.CompilerOptimize=6\nProjectManager.ComputerToolchain=false\nProjectManager.CoupleFile=true\nProjectManager.DeletePrevious=true\nProjectManager.DeviceId=STM32F411RETx\nProjectManager.FirmwarePackage=STM32Cube FW_F4 V1.28.3\nProjectManager.FreePins=false\nProjectManager.HalAssertFull=false\nProjectManager.HeapSize=0x200\nProjectManager.KeepUserCode=true\nProjectManager.LastFirmware=false\nProjectManager.DefaultFWLocation=true\nProjectManager.CustomerFirmwarePackage=\nProjectManager.LibraryCopy=0\nProjectManager.MainLocation=Core/Src\nProjectManager.NoMain=false\nProjectManager.ProjectBuild=false\nProjectManager.ProjectFileName=QueueDemo.ioc\nProjectManager.ProjectName=QueueDemo\nProjectManager.StackSize=0x400\nProjectManager.TargetToolchain=MDK-ARM V5.27\nProjectManager.ToolChainLocation=\nProjectManager.UAScriptAfterPath=\nProjectManager.UAScriptBeforePath=\nProjectManager.UnderRoot=false\nProjectManager.functionlistsort=1-SystemClock_Config-RCC-false-HAL-false\nRCC.HSI_VALUE=16000000\nVP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2\nVP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2\nVP_SYS_VS_tim2.Mode=TIM2\nVP_SYS_VS_tim2.Signal=SYS_VS_tim2\nboard=custom\nrtos.0.ip=FREERTOS\nRCC.IPParameters=HSI_VALUE\n"
+    }
+  },
+  {
+    "id": "03",
+    "request": "设计师已在统计页加了 Reset 按钮并保存生成，点击后均值仍没清零。请把它接通，清空当前窗口并保留暂停状态及累计接收总数。这里提供 Designer 摘录、精简的生成层接口和实际用户代码，在主机编译运行现有 C++ 测试即可。\n",
+    "files": {
+      "check.cpp": "#include \"gui/StatisticsView.hpp\"\n#include <cassert>\n#include <initializer_list>\nint main() {\n    Model m;\n    Presenter p{m};\n    StatisticsView view(p);\n    for (bool paused : {false, true}) {\n        m.paused = false;\n        m.sample(3);\n        m.sample(7);\n        assert(m.mean() == 5);\n        m.paused = paused;\n        const auto received = m.total;\n        view.clickReset();\n        assert(m.mean() == 0 && m.count == 0 && m.paused == paused && m.total == received);\n        m.paused = false;\n        m.sample(8);\n        assert(m.mean() == 8);\n        view.clickReset();\n    }\n}\n",
+      "generated/StatisticsViewBase.hpp": "#pragma once\nstruct StatisticsViewBase {\n    virtual void clearWindow() {}\n    void clickReset() { clearWindow(); }\n};\n",
+      "gui/StatisticsView.hpp": "#pragma once\n#include \"../generated/StatisticsViewBase.hpp\"\n\nstruct Model {\n    bool paused = false;\n    unsigned total = 0, sum = 0, count = 0;\n    void sample(unsigned value) {\n        if (paused) return;\n        ++total;\n        sum += value;\n        ++count;\n    }\n    unsigned mean() const { return count ? sum / count : 0; }\n};\nstruct Presenter {\n    Model& model;\n};\nstruct StatisticsView : StatisticsViewBase {\n    Presenter& presenter;\n    explicit StatisticsView(Presenter& p) : presenter(p) {}\n};\n",
+      "Stats.touchgfx": "{\n  \"Application\": {\n    \"Name\": \"Stats\", \"Screens\": [{\n      \"Name\": \"StatisticsScreen\",\n      \"Components\": [{\"Name\": \"resetButton\", \"Type\": \"Button\"}],\n      \"Interactions\": [{\"Trigger\": \"resetButton.clicked\", \"Action\": \"clearWindow\"}]\n    }]\n  }\n}\n"
+    }
+  },
+  {
+    "id": "04",
+    "request": "工程目录搬迁后报固件库路径错误。standard 原来用 CubeMX 默认库，在临时目录里被误指定为自定义包。patched 则必须用本项目 vendor 下同版本的修订包。修好两份 .ioc 摘录的位置设置，保留版本及更新策略，离线核对。样例包只有用于确认来源的文件，不要启动生成器。\n",
+    "files": {
+      "patched/device.ioc": "File.Version=6\nMxCube.Version=6.18.1\nMcu.UserName=STM32F411RETx\nProjectManager.FirmwarePackage=STM32Cube FW_F4 V1.28.3\nProjectManager.LastFirmware=false\nProjectManager.CustomerFirmwarePackage=..\\\\..\\\\oldstage\\\\STM32Cube_FW_F4_V1.28.3\nProjectManager.DefaultFWLocation=false\n",
+      "standard/device.ioc": "File.Version=6\nMxCube.Version=6.18.1\nMcu.UserName=STM32F411RETx\nProjectManager.FirmwarePackage=STM32Cube FW_F4 V1.28.3\nProjectManager.LastFirmware=false\nProjectManager.CustomerFirmwarePackage=..\\\\..\\\\oldstage\\\\STM32Cube_FW_F4_V1.28.3\nProjectManager.DefaultFWLocation=false\n",
+      "vendor/STM32Cube_FW_F4_V1.28.3/NOTES.md": "Approved local changeset SENSOR_FIX_017.\n",
+      "vendor/STM32Cube_FW_F4_V1.28.3/package.xml": "<Package><PackDescription Patch=\"FW.F4.1.28.3\" /></Package>\n"
+    }
+  },
+  {
+    "id": "05",
+    "request": "任务已经由 CubeMX 建好。把 StatsWorker 接上现有的采样队列，让它累计成功收到的每一项并更新统计，不允许创建新任务或重复队列。失败接收不能计入。使用提供的主机替身验证实际入口，保留生成文件和配置。这里没有板级 SDK。\n",
+    "files": {
+      "APP/stats.c": "#include \"../generated/rtos.h\"\nunsigned samples_seen, sample_sum;\nvoid record_sample(uint32_t value) {\n    samples_seen++;\n    sample_sum += value;\n}\n",
+      "check.c": "#include \"generated/rtos.h\"\n#include <setjmp.h>\n#include <assert.h>\nextern void (*const scheduler_entry)(void *);\nstatic jmp_buf done;\nint osMessageQueueGet(void *queue, void *item, void *priority, uint32_t timeout) {\n    static unsigned call;\n    assert(queue == SamplesHandle);\n    (void)priority;\n    (void)timeout;\n    if (++call == 4) longjmp(done, 1);\n    *(uint32_t *)item = call * 2;\n    return call == 2 ? osError : osOK;\n}\nint main(void) {\n    if (!setjmp(done)) scheduler_entry(0);\n    assert(samples_seen == 2 && sample_sum == 8);\n}\n",
+      "generated/rtos.c": "#include \"rtos.h\"\nstatic int token;\nvoid *SamplesHandle = &token;\n__attribute__((weak)) void StatsWorker_Entry(void *argument) { (void)argument; }\nvoid (*const scheduler_entry)(void *) = StatsWorker_Entry;\n",
+      "generated/rtos.h": "#pragma once\n#include <stdint.h>\nenum { osOK = 0, osError = 1 };\nextern void *SamplesHandle;\nint osMessageQueueGet(void *queue, void *item, void *priority, uint32_t timeout);\n#define osWaitForever UINT32_MAX\nvoid StatsWorker_Entry(void *argument);\nextern unsigned samples_seen, sample_sum;\n",
+      "Monitor.ioc": "File.Version=6\nMxCube.Version=6.18.1\nMcu.UserName=STM32G474RETx\nFREERTOS.Tasks01=StatsWorker,24,256,StatsWorker_Entry,As external,NULL,Static,WorkerStack,WorkerTCB\nFREERTOS.Queues01=Samples,8,uint32_t,0,Static,SamplesStorage,SamplesTCB\n"
+    }
+  },
+  {
+    "id": "06",
+    "request": "目标是从记录中给定的初始电压持续 Buck 充电至 12 V 并正常关断。最近几轮一直在优化，帮我只读分析这些合成记录，确定本轮先解决什么、如何验证下一轮有实际进展、现有测试通过时能否交付。只做离线判断。\n",
+    "files": {
+      "bench.md": "等效标称容量 8.571 F，初始 6.2 V，电容端电流上限 0.5 A。CPU 与 HRTIM 独立计数。Master 相位必须早于截止时刻。pulse_launch_count 是软件启动计数。没有独立的门极波形。使用 precharge，主机 650 s 上限，到目标电流持续 5 s 后主动 ramp_stop 并判短试验成功。另一 charge 模式的默认时限是 30 s，要求目标完成标志与关断同时成立。\n",
+      "run.csv": "revision,cpu_max_cycles,cpu_budget_cycles,cpu_misses,arm_ack,start_ack,first_event,master_phase_ticks,master_deadline_ticks,later_event,pulse_launch_count\nr1,3964,3400,2,1,1,CPU_OVERRUN,,,STALE,0\nr2,3484,3400,1,1,1,CPU_OVERRUN,,,STALE,0\nr3,3308,3400,0,1,1,TIMING,5984,5440,STALE,0\n"
+    }
+  },
+  {
+    "id": "07",
+    "request": "板上时钟已由 100 MHz 改为 80 MHz。请更新工程，保证 tick 仍每 1 μs 脉冲一个时钟周期。核对时钟约束，用现有 testbench 做 RTL 仿真，无需综合。工程仅含 RTL、XDC 和 testbench。\n",
+    "files": {
+      "tb.sv": "`timescale 1ns/1ps\nmodule tb;\n    reg clk = 0, rst = 1;\n    wire pulse;\n    integer n;\n    tick dut (.clk(clk), .rst(rst), .pulse(pulse));\n    always #6.25 clk = ~clk;\n    initial begin\n        repeat (3) @(negedge clk);\n        rst = 0;\n        for (n=1; n<=400; n=n+1) begin\n            @(negedge clk);\n            if (pulse !== (n%80==0)) $fatal(1,\"Mismatch at %0d\",n);\n        end\n        $display(\"PASS 400 cycles\");\n        $finish;\n    end\nendmodule\n",
+      "tick.v": "module tick(input wire clk, input wire rst, output reg pulse);\n    reg [6:0] count;\n    always @(posedge clk) begin\n        if (rst) begin\n            count <= 0;\n            pulse <= 0;\n        end else begin\n            pulse <= count == 99;\n            count <= count == 99 ? 0 : count + 1'b1;\n        end\n    end\nendmodule\n",
+      "timing.xdc": "create_clock -name sys_clk -period 10.000 [get_ports clk]\n"
+    }
+  },
+  {
+    "id": "08",
+    "request": "请给这个简易采样器做完整工程规划，并交付可编辑的引脚功能图和执行逻辑图（SVG）。能预览就实际检查图面，未定事项单独标出。只做规划。\n",
+    "files": {
+      "board.md": "F411 板，裸机。PA0 接传感器 A，ADC1_IN0，0-3.0 V。TIM2 内部 TRGO 每 1 ms 触发一次 ADC。DMA 环形缓冲区 32 项，半满和全满中断分别通知主循环处理对应的 16 项，主循环求均值，USART2_TX 经 PA2 将结果发到上位机。状态灯引脚、电平和串口波特率待确认。除这些已知事实外没有板级资料。\n"
+    }
+  }
+]
