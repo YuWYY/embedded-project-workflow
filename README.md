@@ -2,15 +2,17 @@
 
 `embedded-project-workflow` 帮助 AI 读取你的工程和目标，选择原生配置、已有组件或用户代码，在约定范围内完成实现，让你继续用熟悉的工具维护工程。
 
-**当前正式版为 v0.8.0。** 在临时目录生成 CubeMX 工程后，技能会从最终交付位置核对固件包。使用默认固件库的工程可继续按声明版本加载，使用自定义包的工程保留其路径选择。
+**当前正式版为 v0.9.0。** 委托实现功能时，技能会使用已有工具完成必要的软件配置、生成和离线验证。专用脚本遇到未覆盖的工程时，按当前工具提供的原生方式继续。调试中同时检查本轮试验和最终目标能否达成。
 
-发行包与校验值见[正式版 Release](https://github.com/YuWYY/embedded-project-workflow/releases/tag/v0.8.0)，自动检查见[GitHub Actions](https://github.com/YuWYY/embedded-project-workflow/actions/workflows/validate.yml)。[支持范围](docs/support.md)列出本版和此前版本各自验证的能力。
+发行包与校验值见[正式版 Release](https://github.com/YuWYY/embedded-project-workflow/releases/tag/v0.9.0)，自动检查见[GitHub Actions](https://github.com/YuWYY/embedded-project-workflow/actions/workflows/validate.yml)。[支持范围](docs/support.md)列出本版和此前版本各自验证的能力。
 
 | 从这里开始 | 你会得到什么 |
 |---|---|
 | **先看懂我的工程** · [无需厂商工具的入门](docs/first-use.md) | 配置源、相关对象、用户代码与构建接入，并给一个具体下一步；不改变工程 |
 | **在已有结构中加功能** · [接手指南](skills/embedded-project-workflow/references/existing-projects.md) | 沿用任务、页面或接口完成一个明确行为，交付相关修改与真实验证 |
 | **我改过配置，请继续** · [续接指南](skills/embedded-project-workflow/references/long-project-workflow.md) | 保护最新设计，调整受影响接入，指出哪些旧验证已经失效 |
+
+可用同一个任务分别检查无技能、v0.8.0 和 v0.9.0 的工程结果。见[八组对照输入与验收方法](evaluations/v09/README.md)和[实际验证记录](docs/validation-v09.md)。
 
 ## 拿一个具体任务试用
 
@@ -71,11 +73,11 @@ beta.2 的 11 次独立首次交付通过复核，包含 9 对图及 2 次按范
 
 | 获取方式 | 包含什么 | 适合谁 |
 |---|---|---|
-| **[完整源码 ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.8.0/embedded-project-workflow-source-v0.8.0.zip)** | Skill、指南、检查脚本、原创示例、入门材料和评估输入 | 第一次试用、查看案例和参与改进；本页的入门命令以此为准 |
-| **[Skill ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.8.0/embedded-project-workflow-v0.8.0.zip)** | `embedded-project-workflow/` 内的主入口、参考指南、脚本、五份SVG模板及许可 | 已有自己的工程；绘图资源包内自足，不包含仓库的 `docs/`、`examples/`、`tests/` |
-| **[Vivado 示例 ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.8.0/vivado-examples-v0.8.0.zip)** | 独立的原创 Vivado 案例源码及许可 | 保留历史验证身份；beta.2 的 125→100 MHz 验证单独记录，不含厂商依赖 |
+| **[完整源码 ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.9.0/embedded-project-workflow-source-v0.9.0.zip)** | Skill、指南、检查脚本、原创示例、入门材料和评估输入 | 第一次试用、查看案例和参与改进；本页的入门命令以此为准 |
+| **[Skill ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.9.0/embedded-project-workflow-v0.9.0.zip)** | `embedded-project-workflow/` 内的主入口、参考指南、脚本、五份SVG模板及许可 | 已有自己的工程；绘图资源包内自足，不包含仓库的 `docs/`、`examples/`、`tests/` |
+| **[Vivado 示例 ZIP](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.9.0/vivado-examples-v0.9.0.zip)** | 独立的原创 Vivado 案例源码及许可 | 保留历史验证身份；beta.2 的 125→100 MHz 验证单独记录，不含厂商依赖 |
 
-三个 ZIP 固定指向 `v0.8.0`，请用同一 Release 的 [SHA256SUMS.txt](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.8.0/SHA256SUMS.txt)核对下载文件；完整源码包是审阅白名单发行物。下载或解压不会安装 Skill。未安装时使用真实 `SKILL.md` 路径，不假定 `$embedded-project-workflow` 已能解析。仅有 Skill ZIP 时，入口是 `<解压目录>/embedded-project-workflow/SKILL.md`；脚本与绘图素材均在包内。打包、发布核验及历史记录见[发行说明](docs/releasing.md)。
+三个 ZIP 固定指向 `v0.9.0`，请用同一 Release 的 [SHA256SUMS.txt](https://github.com/YuWYY/embedded-project-workflow/releases/download/v0.9.0/SHA256SUMS.txt)核对下载文件；完整源码包是审阅白名单发行物。下载或解压不会安装 Skill。未安装时使用真实 `SKILL.md` 路径，不假定 `$embedded-project-workflow` 已能解析。仅有 Skill ZIP 时，入口是 `<解压目录>/embedded-project-workflow/SKILL.md`；脚本与绘图素材均在包内。打包、发布核验及历史记录见[发行说明](docs/releasing.md)。
 
 ## 怎样协作
 

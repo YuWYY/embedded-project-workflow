@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 SKILL = "skills/embedded-project-workflow"
 MANIFEST = "release-manifest.json"
 ALLOWLIST = "source-files.txt"

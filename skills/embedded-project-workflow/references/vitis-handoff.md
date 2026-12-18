@@ -1,6 +1,6 @@
 # Vitis：硬件交接、软件配置与故障区分
 
-用于 XSA 更新、平台/domain/BSP 接入及 Vivado/Vitis 交界处的问题。硬件配置先读 [Zynq/MPSoC](zynq-mpsoc.md)，板型疑问读 [板级依据](board-evidence.md)。本候选的 A53 平台/BSP/应用原生构建仍有环境缺口；源码和 SDT 不能代替这些构建或运行证据。
+用于 XSA 更新、平台/domain/BSP 接入及 Vivado/Vitis 交界处的问题。硬件配置见 [Zynq/MPSoC](zynq-mpsoc.md)，板型疑问见 [板级依据](board-evidence.md)。历史案例缺少 A53 原生构建证据，当前项目按本机实际工具链执行和验证。
 
 ## 先确定实际工具链
 
@@ -22,7 +22,7 @@
 
 SDTGen 使用 HSI 提取 XSA 信息。SDT 描述整个硬件；它不是最终部署的 Linux DTB，也不是裸机 BSP/应用。[SDTGen 2025.1](https://docs.amd.com/r/2025.1-English/ug1647-porting-embeddedsw-components/Generating-a-System-Device-Tree-Using-SDTGen)
 
-检查 SDT 时处理 include、节点合并/覆盖、状态、父级 address/size cells 以及地址转换；按实际有效节点核对 `compatible`、`reg`、实例唯一性和相关通道/宽度。字符串中出现新地址不证明节点有效。窄脚本不支持 overlay 或地址转换时必须报清范围，不默默跳过。
+检查 SDT 时处理 include、节点合并或覆盖、状态、父级 address/size cells 和地址转换。若检查器不支持 overlay 或地址转换，说明其范围，改用当前工具链解析最终生效的设备树，按有效节点核对 `compatible`、`reg`、实例唯一性及通道宽度。保留无法核实的项。
 
 ## 更新硬件后接续软件
 

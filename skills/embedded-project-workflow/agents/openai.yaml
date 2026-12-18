@@ -1,7 +1,7 @@
 interface:
   display_name: "嵌入式与 FPGA 工程协作"
   short_description: "依据板级资料和用户约定，选择原生配置、IP与自写代码，完成实现及跨工具交接"
-  default_prompt: "使用 $embedded-project-workflow，读取用户约定、板级依据与最新配置，主动选择工具配置、IP复用及用户代码，在授权范围内实施并核对跨工具交接和实际验证层级。"
+  default_prompt: "使用 $embedded-project-workflow，依据当前工程和用户约定完成目标，按需配置、生成、接入代码并验证实际行为。"
 
 policy:
   allow_implicit_invocation: false

@@ -6,8 +6,9 @@ import json
 import shutil
 
 
-def prepare(case_id, output, skill=None):
-    cases = json.loads(Path(__file__).with_name('cases.json').read_text(encoding='utf-8'))
+def prepare(case_id, output, skill=None, *, cases_file=None):
+    source = Path(cases_file) if cases_file is not None else Path(__file__).with_name('cases.json')
+    cases = json.loads(source.read_text(encoding='utf-8'))
     case = next(c for c in cases if c['id'] == case_id)
     output = Path(output).resolve()
     if output.exists():
@@ -29,8 +30,9 @@ def prepare(case_id, output, skill=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--cases-file', type=Path, help='Alternative case set in the same format')
     parser.add_argument('--case', required=True)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--skill', type=Path)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.case, args.output, args.skill), indent=2))
+    print(json.dumps(prepare(args.case, args.output, args.skill, cases_file=args.cases_file), indent=2))

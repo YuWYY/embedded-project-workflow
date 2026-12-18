@@ -1,4 +1,10 @@
-# v0.8.0 正式版支持范围
+# v0.9.0 正式版支持范围
+
+委托实施包含必要的原生软件配置、生成、用户代码接入和离线验证。只读、教学和明确指定人工配置的请求仍按各自目标处理。硬件操作取决于实际授权。已有脚本的支持范围见[调用指南](../skills/embedded-project-workflow/references/execution-entries.md)。超出适配范围时可独立验证原生实现，工具版本、工程冲突和生成结果分别记录。
+
+本次行为对照与验证范围见 [v0.9 记录](validation-v09.md)。
+
+# v0.8.0 正式版支持范围（历史）
 
 CubeMX 工程扫描可读取固件版本和位置设置。对自定义路径，扫描以所选 `.ioc` 的目录为基准报告路径状态。G4 执行适配器沿用工程的固件库选择。工程迁移及复验步骤见 [CubeMX 指南](../skills/embedded-project-workflow/references/stm32-cubemx.md#固件库与工程迁移)。
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "files": {
     ".gitattributes": {
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
@@ -11,8 +11,8 @@
       "bytes": 1234
     },
     ".github/workflows/validate.yml": {
-      "sha256": "28036f05553ed88bbbe49459b613f93af051220c3dd11570b2531e25537677b5",
-      "bytes": 10238
+      "sha256": "4657c2ea0585b44e9f97431f44626e0a9a9e0684761cb0587d8c4648bb21c034",
+      "bytes": 10517
     },
     ".gitignore": {
       "sha256": "3d06f774e264cb6c65343e2c1c64c79062138f30eeb36890d1f45ffeb0118fe5",
@@ -23,8 +23,8 @@
       "bytes": 1062
     },
     "README.md": {
-      "sha256": "769e788e59826cfa487f8e2be4b71fe40197d1d55a403ffb97cd901f30e0bca4",
-      "bytes": 11013
+      "sha256": "fefe24f492b14432c1bbb82ee70ff20d419fad4468c9f7847337fa50aca7f40a",
+      "bytes": 11263
     },
     "docs/cubemx-adapter.md": {
       "sha256": "50e6efacbbd7e398b236ff5ca5e9b2044689537d21765df74a5716098884ab55",
@@ -47,8 +47,8 @@
       "bytes": 4139
     },
     "docs/releasing.md": {
-      "sha256": "e539223e2520d9c1cb3849999e3f107089cb5eabc0336f1f5223714f35c47f61",
-      "bytes": 10962
+      "sha256": "3cacb9431949cd8aec193cabbbcce891d567d4c9325b96d0436e98e55f11c658",
+      "bytes": 10950
     },
     "docs/research-v06.md": {
       "sha256": "44f2d34c2c98d3bf1e0e0c52525cf19d727fe2c7aa786edfc0741edd3945fb61",
@@ -63,8 +63,8 @@
       "bytes": 3992
     },
     "docs/support.md": {
-      "sha256": "bdaa525a0325031b405e76a267bddb659b20c6f8253f7694cb7d7269eda2f6fb",
-      "bytes": 10706
+      "sha256": "640d11e9527c0ed0800063a8600c2f143fd11a10f95f411ce49dc843a7589103",
+      "bytes": 11257
     },
     "docs/validation-v03.json": {
       "sha256": "41ff9dd71512cd5cdc549260f070da74661c1ef2a506e1f1cf97607e38f2e18f",
@@ -113,6 +113,10 @@
     "docs/validation-v08b2.md": {
       "sha256": "74f36dc25b2bf47332e6e5ee4cefb22ed966c732a4fa8d9e25c53fd2c0a3e007",
       "bytes": 13093
+    },
+    "docs/validation-v09.md": {
+      "sha256": "1dc37dc8889ad95539f86af6ecd4e1f8fc39c87e4aa69d31d88c5355f4133636",
+      "bytes": 8769
     },
     "docs/validation.md": {
       "sha256": "6b604cdeccda59caf9ddfb39350151524e5025e15fd2d5d900f391fd6a949625",
@@ -499,8 +503,8 @@
       "bytes": 957
     },
     "evaluations/v06/prepare.py": {
-      "sha256": "b2d76d1669901314d8d3b13e62ac1be9627dca194bd6c0271669ffb5391cacad",
-      "bytes": 1568
+      "sha256": "0a46ee327f6cfdcd5cd8d6d1b3458260163a1b410500e5eccc2276e2fd875993",
+      "bytes": 1783
     },
     "evaluations/v06/results.json": {
       "sha256": "3a76e13595357a035c443f19e7e9018870efb5edcf4f15ac066624364f65874a",
@@ -621,6 +625,22 @@
     "evaluations/v08b2/results.json": {
       "sha256": "68486ea0edd4cb1172cdfbac5dde8a84e4f7359576351e784bfee0d78ae4da13",
       "bytes": 15106
+    },
+    "evaluations/v09/README.md": {
+      "sha256": "9356af953f30cbd8886d9c159e8cd371a56de9d1eb84e5e7d78d7c9fa814b416",
+      "bytes": 2066
+    },
+    "evaluations/v09/cases.json": {
+      "sha256": "795b234b716bc1830ddef407bcc4dcee19adf693927cbd342b58459f960f4461",
+      "bytes": 12975
+    },
+    "evaluations/v09/results.json": {
+      "sha256": "77e3478a7cab36963b3fbd63e436dbcd19f9763957ea9314e77dd71b4b3c7b36",
+      "bytes": 22039
+    },
+    "evaluations/v09/reviewer-rubric.md": {
+      "sha256": "14bb96416e708b89e9b7809ee4e46372a4dea688535f602e1a334f40f14521ce",
+      "bytes": 1912
     },
     "examples/common/rolling-stats/README.md": {
       "sha256": "a117bafd97efec47b7e01a1239fb88ffa01ffef7685b82817f0c2b46aa64d5cb",
@@ -1355,16 +1375,16 @@
       "bytes": 2831
     },
     "scripts/release.py": {
-      "sha256": "29cf2414107111ad8bf1ebec493176cf69c1bb00a922c11d8edb41d10f618636",
+      "sha256": "5c0b5d58f7fbb156185148f450f1a20cfa3fc2507c1b1baec3b218d01fcea0b2",
       "bytes": 16395
     },
     "skills/embedded-project-workflow/SKILL.md": {
-      "sha256": "d0db51bdc3aa39917267b4ef8cd759d84e103a19646a0e0d85431a1f4aa869ab",
-      "bytes": 7434
+      "sha256": "50c7380bc3ff7928db3eb18f15b4858d91623b7a303826ec09cb52df00ca9c5a",
+      "bytes": 4882
     },
     "skills/embedded-project-workflow/agents/openai.yaml": {
-      "sha256": "9ada78577e68f7d8932876763c0e6e573b2bb7607739229c0419f7e595be5d09",
-      "bytes": 469
+      "sha256": "9d2f96c49e4856f0f9540cef2066fddc18cdbce990f2e0d941a3cbff31a987dd",
+      "bytes": 401
     },
     "skills/embedded-project-workflow/assets/planning-diagrams/01-chip-pin-layout.svg": {
       "sha256": "ab61c42b63902854e38c355f04e5b457c7bed12509b78d7a6217016ca4d0be27",
@@ -1395,68 +1415,68 @@
       "bytes": 3421
     },
     "skills/embedded-project-workflow/references/configuration-contracts.md": {
-      "sha256": "1e1b5b6b1e7ce691952534de2c39997189461ae4d3f2d1b50f8f676f9a0b7855",
-      "bytes": 4669
+      "sha256": "3cb53c14ac4ad59e9b6e9b180062a61ee92db9c9c2da336e1a144eb9178eeba2",
+      "bytes": 4506
     },
     "skills/embedded-project-workflow/references/debug-retrospective.md": {
-      "sha256": "9c99f13b918c3756059e8da426517fbc2b8a1be974299713ab6985320f6d1abf",
-      "bytes": 4886
+      "sha256": "ec808b87717b5f5a017acfed193963de8f57191e80d3dc51ff21dd043a42fd4d",
+      "bytes": 5738
     },
     "skills/embedded-project-workflow/references/esp-idf.md": {
-      "sha256": "a9f89677067879d4a4ec252c7e7d225eca00c971625d9dbd45cfe0543a3e15f3",
-      "bytes": 6577
+      "sha256": "f681ffac475e0e0ca551110e56d9901ec60b1d763f3140c413f32a20d12cd588",
+      "bytes": 6207
     },
     "skills/embedded-project-workflow/references/execution-entries.md": {
-      "sha256": "21d7b02856aa4c537cf91acc01fe83d3b1f385d86677ee94b26b0054cc120e70",
-      "bytes": 6419
+      "sha256": "b3d06d2f9267008c09b9542f3da1d48443adce11704e6827ebc3cd99c236aa5b",
+      "bytes": 6764
     },
     "skills/embedded-project-workflow/references/existing-projects.md": {
-      "sha256": "894b189ab14bd56f8f022a87f412c7441d557708723645fda78f369cb610e9f3",
-      "bytes": 7001
+      "sha256": "c0aa9835876d32cebe2e3310d839f6e67f04fc358c831fc4ab6ace0192a060ec",
+      "bytes": 7009
     },
     "skills/embedded-project-workflow/references/freertos.md": {
-      "sha256": "1bd2f526cd4388239f3b6dfd0b33e633dcc11adce5560b8b34ba742afda299cc",
-      "bytes": 5739
+      "sha256": "7afc909daeda1a32b05be7083c650a0c1cc10219ff68d38caef42c169edbaebf",
+      "bytes": 5680
     },
     "skills/embedded-project-workflow/references/ip-selection.md": {
-      "sha256": "45055c6fdc17baa65e2fecd1d6eb9fa91b8843632e74631e811ca82f4fc7cc16",
-      "bytes": 4852
+      "sha256": "8dbd11cb09d7f2e420670c57722080e38eb17f49e5aa9bdec8f45da8b45df2cd",
+      "bytes": 4605
     },
     "skills/embedded-project-workflow/references/long-project-workflow.md": {
-      "sha256": "a8c17adb38065fccbf8840f65765c529241a840bf678f69deda1a74fb7fb8864",
-      "bytes": 3858
+      "sha256": "630687b2785c8937292c096d15b3c3e38d601b7078447e362b770d0e5236cc5f",
+      "bytes": 3936
     },
     "skills/embedded-project-workflow/references/planning-diagrams.md": {
       "sha256": "caf3787ac95c3a62f4b17f71becca53d06cbcf6ac22ef15238b14fd8e970ef39",
       "bytes": 11365
     },
     "skills/embedded-project-workflow/references/project-facts-template.md": {
-      "sha256": "12abb8898c0cc98fd475ae42a1a6d8740eb6b8b70f742fd67c661fdf7be96a26",
-      "bytes": 2986
+      "sha256": "f4e4450b181e75f555eb25437e592ae4dcd76f1a29cafe364c6214ce0193b4d6",
+      "bytes": 2915
     },
     "skills/embedded-project-workflow/references/sources.md": {
       "sha256": "71412b18157de61aa7b23da39a562fbde10557e7e786dc233e683bd19e135eea",
       "bytes": 20183
     },
     "skills/embedded-project-workflow/references/stm32-cubemx.md": {
-      "sha256": "03aec7ae330903054bfcafbbf1f0eb8fc4304b339990e0ad06094905dc4f6cf6",
-      "bytes": 9980
+      "sha256": "a8cf4bfaa5e5a43dada8b9b473e64c5485d3b5e58d6957a0672f12857698e3d5",
+      "bytes": 9635
     },
     "skills/embedded-project-workflow/references/touchgfx.md": {
-      "sha256": "4bd969eeb3bfbbcb98e8e324f9d67ed46bdbe5dbc4a8adafc37ce0038af3d81e",
-      "bytes": 8076
+      "sha256": "478f5a1b1982237417724e7800377dc9ba11d9ff09514021f72f439513572283",
+      "bytes": 8131
     },
     "skills/embedded-project-workflow/references/vitis-handoff.md": {
-      "sha256": "2f7093e956dc987d52bcbbd7e25d9f4f7b63675aafa89d41bf7e56e6eed044c2",
-      "bytes": 7248
+      "sha256": "b68c78d62fbd179d7e44852d376c8a148dd79dac9f5baecff7c21256f54ad404",
+      "bytes": 7218
     },
     "skills/embedded-project-workflow/references/vivado-workflow.md": {
-      "sha256": "7d15261e5b540e0a17029d89a835e1f0dd45f7c7a8e4e7288a7a94997ea2f0d3",
-      "bytes": 7471
+      "sha256": "b5eaf14a17d33c91a5249f6c1e2d04693b7c205381e59e06919bfca4ff0977b8",
+      "bytes": 7389
     },
     "skills/embedded-project-workflow/references/zynq-mpsoc.md": {
-      "sha256": "14ef34294e9a2e3969db0f6aeb811f90cd147ef5a272b9c43bda8bd745b299f2",
-      "bytes": 4525
+      "sha256": "cfe02b7305473c41f2b0c6b026c8dc101fa5f5ffc73eb6eeeedad0ab736b1922",
+      "bytes": 4380
     },
     "skills/embedded-project-workflow/scripts/cubemx_rtos.py": {
       "sha256": "ef8a061b378e80294d2c3a4daf50ad532433f6fccd85100a72ed67ccaaad0073",
@@ -1479,8 +1499,8 @@
       "bytes": 21600
     },
     "source-files.txt": {
-      "sha256": "22b8f517db2812c8478c8d678360d9a55dfd24e9ab07622481a03853bfdf4cd0",
-      "bytes": 20392
+      "sha256": "136d4949e38c996465d955cf9c728371dfc798f7b37b97885fa62d3704262156",
+      "bytes": 20532
     },
     "tests/test_cubemx_rtos.py": {
       "sha256": "bd1a54f8c753097ca98af344a66faba891e144a5e32dba65b507ec77d7fecd59",

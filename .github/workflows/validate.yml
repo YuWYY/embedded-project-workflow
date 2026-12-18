@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Prepare v0.9 isolated case with candidate skill
+        run: >-
+          python -B evaluations/v06/prepare.py --cases-file evaluations/v09/cases.json
+          --case 05 --skill skills/embedded-project-workflow
+          --output "${{ runner.temp }}/epw-v09-rtos"
       - name: Check read-only intake without vendor SDKs
         run: python -B -m unittest discover -s tests -p test_project_intake.py -v
       - name: Check optimized read-only intake
@@ -95,7 +100,7 @@ jobs:
           subprocess.run([sys.executable, '-B', 'scripts/release.py', 'verify-packages'], check=True)
           target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'epw-source-host'
           target.mkdir()
-          with zipfile.ZipFile('dist/embedded-project-workflow-source-v0.8.0.zip') as archive:
+          with zipfile.ZipFile('dist/embedded-project-workflow-source-v0.9.0.zip') as archive:
               archive.extractall(target)
           source = target / 'embedded-project-workflow'
           subprocess.run([sys.executable, '-B', str(source / 'examples/real-project-handoff/tests/check.py'),
@@ -175,8 +180,8 @@ jobs:
           import os, pathlib, subprocess, sys, zipfile
           target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'epw-release-unpacked'
           target.mkdir()
-          for kind, filename in [('source', 'embedded-project-workflow-source-v0.8.0.zip'),
-                                 ('skill', 'embedded-project-workflow-v0.8.0.zip')]:
+          for kind, filename in [('source', 'embedded-project-workflow-source-v0.9.0.zip'),
+                                 ('skill', 'embedded-project-workflow-v0.9.0.zip')]:
               with zipfile.ZipFile(pathlib.Path('dist') / filename) as archive:
                   archive.extractall(target / kind)
           source = target / 'source/embedded-project-workflow'
@@ -192,8 +197,8 @@ jobs:
         with:
           name: release-packages
           path: |
-            dist/embedded-project-workflow-source-v0.8.0.zip
-            dist/embedded-project-workflow-v0.8.0.zip
-            dist/vivado-examples-v0.8.0.zip
+            dist/embedded-project-workflow-source-v0.9.0.zip
+            dist/embedded-project-workflow-v0.9.0.zip
+            dist/vivado-examples-v0.9.0.zip
             dist/SHA256SUMS.txt
           if-no-files-found: error
